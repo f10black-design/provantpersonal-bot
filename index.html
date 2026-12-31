@@ -2,100 +2,173 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PROVANTpersonal</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:24px 18px;
-  background:#111;color:white;
-  font-family:Arial,sans-serif;
-}
-header{margin:20px 0 35px}
-.logo{font-size:27px;font-weight:900}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:25px 20px;background:#191919;border-bottom:2px solid #e32636}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
 .logo span{color:#e32636}
-.subtitle{color:#999;font-size:12px;margin-top:8px}
-h1{font-size:26px;margin-bottom:8px}
-p{color:#aaa;font-size:14px}
-.card{
-  background:#242424;border-radius:16px;
-  padding:20px;margin-top:18px;
-}
-button{
-  width:100%;padding:16px;margin-top:12px;
-  border:0;border-radius:10px;
-  background:#e32636;color:white;
-  font-size:16px;font-weight:bold;
-}
-.item{
-  background:#242424;padding:18px;
-  border-radius:12px;margin-top:12px;
-}
-.item b{color:#e32636}
-footer{color:#666;text-align:center;margin-top:45px;font-size:12px}
+header p{color:#aaa;margin:7px 0 0}
+main{padding:20px;max-width:600px;margin:auto;padding-bottom:100px}
+h2{font-size:23px;margin-top:12px}
+.card{background:#202020;border:1px solid #333;border-radius:14px;padding:18px;margin:14px 0}
+.card h3{margin:0 0 10px}
+.card p{color:#bbb;margin:7px 0}
+button,select{background:#e32636;color:white;border:0;border-radius:9px;padding:12px 15px;font-size:15px;font-weight:bold}
+button{cursor:pointer}
+select{background:#292929;border:1px solid #555}
+.primary{width:100%;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#191919;border-top:1px solid #444;display:flex;justify-content:space-around;padding:12px 3px}
+nav button{background:transparent;color:#aaa;font-size:12px;padding:8px 4px}
+nav button.active{color:#ff3545}
+.page{display:none}
+.page.active{display:block}
+.info{color:#aaa;font-size:13px;line-height:1.5}
+.stat{font-size:26px;font-weight:bold;color:#ff3545}
 </style>
 </head>
 <body>
+
 <header>
   <div class="logo">PROVANT<span>personal</span></div>
-  <div class="subtitle">YOUR WORK. YOUR FUTURE.</div>
+  <p id="subtitle">Платформа для сотрудников и менеджеров</p>
 </header>
 
-<h1>Личный кабинет</h1>
-<p id="welcome">Добро пожаловать в PROVANTpersonal!</p>
+<main>
+  <section id="home" class="page active">
+    <h2 id="welcome">Добро пожаловать!</h2>
+    <p id="userName">Пользователь Telegram</p>
 
-<div class="card">
-  <h2>Мой профиль</h2>
-  <p>Вход через ваш аккаунт Telegram.</p>
-  <p id="user">Загрузка профиля...</p>
-  <button onclick="showMessage()">Мой профиль</button>
-</div>
+    <div class="card">
+      <h3 id="profileTitle">Мой профиль</h3>
+      <p id="telegramId">Telegram ID: —</p>
+      <p id="role">Статус: не авторизован</p>
+    </div>
 
-<div class="item">
-  <b>01</b>
-  <h3>Вакансии</h3>
-  <p>Просмотр доступных вакансий.</p>
-</div>
+    <div class="card">
+      <h3 id="workTitle">Моя работа</h3>
+      <p id="workText">Здесь будут отображаться ваши смены и рабочие часы.</p>
+    </div>
 
-<div class="item">
-  <b>02</b>
-  <h3>Мои смены</h3>
-  <p>Ваш рабочий график.</p>
-</div>
+    <div class="card">
+      <h3 id="salaryTitle">Моя зарплата</h3>
+      <p id="salaryText">Здесь будут отображаться начисления и выплаты.</p>
+    </div>
+  </section>
 
-<div class="item">
-  <b>03</b>
-  <h3>Рабочие часы</h3>
-  <p>Учёт отработанного времени.</p>
-</div>
+  <section id="profile" class="page">
+    <h2 id="profileHeading">Профиль</h2>
+    <div class="card">
+      <p id="profileName">Имя: —</p>
+      <p id="profileTelegram">Telegram ID: —</p>
+      <p id="profileStatus">Статус: ожидает подключения</p>
+    </div>
+    <p class="info" id="profileNote">Данные профиля будут загружаться из базы данных.</p>
+  </section>
 
-<div class="item">
-  <b>04</b>
-  <h3>Мои выплаты</h3>
-  <p>Информация о начислениях.</p>
-</div>
+  <section id="jobs" class="page">
+    <h2 id="jobsHeading">Вакансии</h2>
+    <div class="card">
+      <h3 id="jobsTitle">Доступные вакансии</h3>
+      <p id="jobsText">Здесь появятся актуальные предложения работы.</p>
+    </div>
+  </section>
 
-<footer>PROVANTpersonal © 2026</footer>
+  <section id="shifts" class="page">
+    <h2 id="shiftsHeading">Мои смены</h2>
+    <div class="card">
+      <h3 id="shiftsTitle">Рабочий график</h3>
+      <p id="shiftsText">Здесь будут ваши смены, перерывы и отработанные часы.</p>
+    </div>
+  </section>
+
+  <section id="salary" class="page">
+    <h2 id="salaryHeading">Зарплата</h2>
+    <div class="card">
+      <div class="stat">— zł</div>
+      <p id="salaryDetails">Информация о начислениях появится после подключения базы данных.</p>
+    </div>
+  </section>
+
+  <section id="manager" class="page">
+    <h2 id="managerHeading">Панель менеджера</h2>
+    <div class="card">
+      <h3 id="managerTitle">Управление персоналом</h3>
+      <p id="managerText">Здесь менеджеры смогут просматривать сотрудников, подтверждать регистрации и управлять сменами.</p>
+      <p class="info" id="managerNote">Доступ будет предоставляться только после проверки прав пользователя сервером.</p>
+    </div>
+  </section>
+
+  <div class="card">
+    <h3 id="languageTitle">Язык приложения</h3>
+    <select id="language" onchange="changeLanguage(this.value)">
+      <option value="ru">Русский</option>
+      <option value="pl">Polski</option>
+      <option value="de">Deutsch</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)" id="navHome">Главная</button>
+  <button onclick="showPage('profile',this)" id="navProfile">Профиль</button>
+  <button onclick="showPage('jobs',this)" id="navJobs">Вакансии</button>
+  <button onclick="showPage('shifts',this)" id="navShifts">Смены</button>
+  <button onclick="showPage('salary',this)" id="navSalary">Зарплата</button>
+  <button onclick="showPage('manager',this)" id="navManager">Менеджер</button>
+</nav>
 
 <script>
-const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
-
-const user = tg.initDataUnsafe?.user;
-if(user){
-  document.getElementById("welcome").textContent =
-    "Здравствуйте, " + (user.first_name || "сотрудник") + "!";
-  document.getElementById("user").textContent =
-    "Telegram ID: " + user.id;
-}else{
-  document.getElementById("user").textContent =
-    "Откройте приложение через Telegram.";
+const tg = window.Telegram?.WebApp;
+if(tg){
+  tg.ready();
+  tg.expand();
 }
 
-function showMessage(){
-  tg.showAlert("Личный кабинет PROVANTpersonal");
+const user = tg?.initDataUnsafe?.user;
+if(user){
+  document.getElementById("userName").textContent =
+    [user.first_name,user.last_name].filter(Boolean).join(" ");
+  document.getElementById("telegramId").textContent = "Telegram ID: " + user.id;
+  document.getElementById("profileName").textContent =
+    "Имя: " + [user.first_name,user.last_name].filter(Boolean).join(" ");
+  document.getElementById("profileTelegram").textContent = "Telegram ID: " + user.id;
+}
+
+function showPage(id,button){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+}
+
+const translations = {
+ru:{
+subtitle:"Платформа для сотрудников и менеджеров",welcome:"Добро пожаловать!",profileTitle:"Мой профиль",workTitle:"Моя работа",workText:"Здесь будут отображаться ваши смены и рабочие часы.",salaryTitle:"Моя зарплата",salaryText:"Здесь будут отображаться начисления и выплаты.",role:"Статус: не авторизован",profileHeading:"Профиль",profileStatus:"Статус: ожидает подключения",profileNote:"Данные профиля будут загружаться из базы данных.",jobsHeading:"Вакансии",jobsTitle:"Доступные вакансии",jobsText:"Здесь появятся актуальные предложения работы.",shiftsHeading:"Мои смены",shiftsTitle:"Рабочий график",shiftsText:"Здесь будут ваши смены, перерывы и отработанные часы.",salaryHeading:"Зарплата",salaryDetails:"Информация о начислениях появится после подключения базы данных.",managerHeading:"Панель менеджера",managerTitle:"Управление персоналом",managerText:"Здесь менеджеры смогут просматривать сотрудников, подтверждать регистрации и управлять сменами.",managerNote:"Доступ будет предоставляться только после проверки прав пользователя сервером.",languageTitle:"Язык приложения",navHome:"Главная",navProfile:"Профиль",navJobs:"Вакансии",navShifts:"Смены",navSalary:"Зарплата",navManager:"Менеджер"
+},
+pl:{
+subtitle:"Platforma dla pracowników i menedżerów",welcome:"Witamy!",profileTitle:"Mój profil",workTitle:"Moja praca",workText:"Tutaj będą wyświetlane Twoje zmiany i godziny pracy.",salaryTitle:"Moje wynagrodzenie",salaryText:"Tutaj będą wyświetlane naliczenia i wypłaty.",role:"Status: brak autoryzacji",profileHeading:"Profil",profileStatus:"Status: oczekuje na połączenie",profileNote:"Dane profilu będą pobierane z bazy danych.",jobsHeading:"Oferty pracy",jobsTitle:"Dostępne oferty",jobsText:"Tutaj pojawią się aktualne oferty pracy.",shiftsHeading:"Moje zmiany",shiftsTitle:"Harmonogram pracy",shiftsText:"Tutaj będą Twoje zmiany, przerwy i przepracowane godziny.",salaryHeading:"Wynagrodzenie",salaryDetails:"Informacje o wynagrodzeniu pojawią się po podłączeniu bazy danych.",managerHeading:"Panel menedżera",managerTitle:"Zarządzanie personelem",managerText:"Menedżerowie będą mogli przeglądać pracowników, zatwierdzać rejestracje i zarządzać zmianami.",managerNote:"Dostęp będzie przyznawany po sprawdzeniu uprawnień przez serwer.",languageTitle:"Język aplikacji",navHome:"Start",navProfile:"Profil",navJobs:"Oferty",navShifts:"Zmiany",navSalary:"Wypłata",navManager:"Menedżer"
+},
+de:{
+subtitle:"Plattform für Mitarbeiter und Manager",welcome:"Willkommen!",profileTitle:"Mein Profil",workTitle:"Meine Arbeit",workText:"Hier werden deine Schichten und Arbeitsstunden angezeigt.",salaryTitle:"Mein Gehalt",salaryText:"Hier werden deine Abrechnungen und Auszahlungen angezeigt.",role:"Status: nicht autorisiert",profileHeading:"Profil",profileStatus:"Status: wartet auf Verbindung",profileNote:"Profildaten werden aus der Datenbank geladen.",jobsHeading:"Stellenangebote",jobsTitle:"Verfügbare Stellen",jobsText:"Hier erscheinen aktuelle Stellenangebote.",shiftsHeading:"Meine Schichten",shiftsTitle:"Arbeitsplan",shiftsText:"Hier werden deine Schichten, Pausen und Arbeitsstunden angezeigt.",salaryHeading:"Gehalt",salaryDetails:"Gehaltsinformationen erscheinen nach der Verbindung mit der Datenbank.",managerHeading:"Managerbereich",managerTitle:"Personalverwaltung",managerText:"Manager können Mitarbeiter anzeigen, Registrierungen bestätigen und Schichten verwalten.",managerNote:"Der Zugriff wird erst nach einer serverseitigen Berechtigungsprüfung gewährt.",languageTitle:"App-Sprache",navHome:"Start",navProfile:"Profil",navJobs:"Jobs",navShifts:"Schichten",navSalary:"Gehalt",navManager:"Manager"
+},
+en:{
+subtitle:"Platform for employees and managers",welcome:"Welcome!",profileTitle:"My profile",workTitle:"My work",workText:"Your shifts and working hours will be displayed here.",salaryTitle:"My salary",salaryText:"Your payments and earnings will be displayed here.",role:"Status: not authorized",profileHeading:"Profile",profileStatus:"Status: waiting for connection",profileNote:"Profile data will be loaded from the database.",jobsHeading:"Vacancies",jobsTitle:"Available jobs",jobsText:"Current job offers will appear here.",shiftsHeading:"My shifts",shiftsTitle:"Work schedule",shiftsText:"Your shifts, breaks and working hours will be displayed here.",salaryHeading:"Salary",salaryDetails:"Salary information will appear after the database is connected.",managerHeading:"Manager panel",managerTitle:"Staff management",managerText:"Managers will be able to view employees, approve registrations and manage shifts.",managerNote:"Access will only be granted after server-side permission verification.",languageTitle:"App language",navHome:"Home",navProfile:"Profile",navJobs:"Jobs",navShifts:"Shifts",navSalary:"Salary",navManager:"Manager"
+}
+};
+
+const keys = Object.keys(translations.ru);
+function changeLanguage(lang){
+  const t = translations[lang] || translations.ru;
+  keys.forEach(key=>{
+    const el = document.getElementById(key);
+    if(el) el.textContent = t[key];
+  });
+  document.documentElement.lang = lang;
 }
 </script>
 </body>
