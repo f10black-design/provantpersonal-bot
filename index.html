@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROVANTpersonal</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:24px 18px;
+  background:#111;color:white;
+  font-family:Arial,sans-serif;
+}
+header{margin:20px 0 35px}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#e32636}
+.subtitle{color:#999;font-size:12px;margin-top:8px}
+h1{font-size:26px;margin-bottom:8px}
+p{color:#aaa;font-size:14px}
+.card{
+  background:#242424;border-radius:16px;
+  padding:20px;margin-top:18px;
+}
+button{
+  width:100%;padding:16px;margin-top:12px;
+  border:0;border-radius:10px;
+  background:#e32636;color:white;
+  font-size:16px;font-weight:bold;
+}
+.item{
+  background:#242424;padding:18px;
+  border-radius:12px;margin-top:12px;
+}
+.item b{color:#e32636}
+footer{color:#666;text-align:center;margin-top:45px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">PROVANT<span>personal</span></div>
+  <div class="subtitle">YOUR WORK. YOUR FUTURE.</div>
+</header>
+
+<h1>Личный кабинет</h1>
+<p id="welcome">Добро пожаловать в PROVANTpersonal!</p>
+
+<div class="card">
+  <h2>Мой профиль</h2>
+  <p>Вход через ваш аккаунт Telegram.</p>
+  <p id="user">Загрузка профиля...</p>
+  <button onclick="showMessage()">Мой профиль</button>
+</div>
+
+<div class="item">
+  <b>01</b>
+  <h3>Вакансии</h3>
+  <p>Просмотр доступных вакансий.</p>
+</div>
+
+<div class="item">
+  <b>02</b>
+  <h3>Мои смены</h3>
+  <p>Ваш рабочий график.</p>
+</div>
+
+<div class="item">
+  <b>03</b>
+  <h3>Рабочие часы</h3>
+  <p>Учёт отработанного времени.</p>
+</div>
+
+<div class="item">
+  <b>04</b>
+  <h3>Мои выплаты</h3>
+  <p>Информация о начислениях.</p>
+</div>
+
+<footer>PROVANTpersonal © 2026</footer>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+const user = tg.initDataUnsafe?.user;
+if(user){
+  document.getElementById("welcome").textContent =
+    "Здравствуйте, " + (user.first_name || "сотрудник") + "!";
+  document.getElementById("user").textContent =
+    "Telegram ID: " + user.id;
+}else{
+  document.getElementById("user").textContent =
+    "Откройте приложение через Telegram.";
+}
+
+function showMessage(){
+  tg.showAlert("Личный кабинет PROVANTpersonal");
+}
+</script>
+</body>
+</html>
